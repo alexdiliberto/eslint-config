@@ -1,121 +1,160 @@
 {
-  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
-  extends: [
-    'config:recommended',
-    ':semanticCommits',
-    ':dependencyDashboard',
-    'group:allNonMajor',
-    'helpers:pinGitHubActionDigests',
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":dependencyDashboard",
+    "helpers:pinGitHubActionDigests"
   ],
-  timezone: 'America/New_York',
-  schedule: [
-    'after 9pm on sunday',
+  "enabledManagers": [
+    "npm",
+    "github-actions"
   ],
-  minimumReleaseAge: '3 days',
-  rangeStrategy: 'bump',
-  labels: [
-    'dependencies',
+  "timezone": "America/New_York",
+  "minimumReleaseAge": "3 days",
+  "rangeStrategy": "bump",
+  "labels": [
+    "dependencies"
   ],
-  prConcurrentLimit: 5,
-  prHourlyLimit: 2,
-  automerge: true,
-  automergeType: 'pr',
-  lockFileMaintenance: {
-    enabled: true,
-    automerge: true,
-    schedule: [
-      'after 9pm on sunday',
-    ],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "automergeType": "pr",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": false,
+    "schedule": [
+      "* 21-23 * * 0"
+    ]
   },
-  packageRules: [
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "prCreation": "immediate",
+    "automerge": false,
+    "addLabels": [
+      "security"
+    ]
+  },
+  "packageRules": [
     {
-      matchManagers: [
-        'github-actions',
+      "matchManagers": [
+        "github-actions"
       ],
-      matchDatasources: [
-        'node-version',
+      "matchDatasources": [
+        "node-version"
       ],
-      enabled: false,
+      "enabled": false
     },
     {
-      matchManagers: [
-        'npm',
+      "matchManagers": [
+        "npm"
       ],
-      matchDepNames: [
-        'node',
+      "matchDepNames": [
+        "node"
       ],
-      enabled: false,
+      "enabled": false
     },
     {
-      matchDepTypes: [
-        'devDependencies',
+      "matchManagers": [
+        "npm"
       ],
-      matchUpdateTypes: [
-        'patch',
-        'minor',
+      "matchDepTypes": [
+        "peerDependencies"
       ],
-      automerge: true,
+      "enabled": false
     },
     {
-      matchUpdateTypes: [
-        'major',
+      "matchManagers": [
+        "npm"
       ],
-      automerge: false,
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchPackageNames": [
+        "tape",
+        "globals"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
+      "groupName": "test and lint tooling (non-major)",
+      "automerge": true
     },
     {
-      matchDepTypes: [
-        'peerDependencies',
+      "matchManagers": [
+        "npm"
       ],
-      enabled: false,
+      "matchPackageNames": [
+        "@commitlint/cli",
+        "@commitlint/config-conventional",
+        "@release-it/conventional-changelog",
+        "husky",
+        "release-it"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
+      "groupName": "release and commit tooling (non-major)",
+      "automerge": false
     },
     {
-      groupName: 'ESLint & Prettier',
-      schedule: [
-        'after 9pm on sunday',
+      "matchManagers": [
+        "npm"
       ],
-      matchPackageNames: [
-        '@eslint/js',
-        '@stylistic/eslint-plugin',
-        'eslint',
-        'eslint-config-prettier',
-        'prettier',
-        '/^eslint-plugin-.*/',
-        '/^@typescript-eslint/.*/',
+      "matchPackageNames": [
+        "eslint",
+        "@eslint/js",
+        "@stylistic/eslint-plugin"
       ],
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
+      "groupName": "ESLint ecosystem (non-major)",
+      "automerge": false
     },
     {
-      groupName: 'Type Definitions',
-      schedule: [
-        'after 9pm on sunday',
+      "matchManagers": [
+        "github-actions"
       ],
-      matchPackageNames: [
-        '/^@types\\/.*/',
+      "matchDepTypes": [
+        "action",
+        "workflow"
       ],
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
+      "groupName": "GitHub Actions (non-major)",
+      "automerge": false
     },
     {
-      groupName: 'Release & Commit tooling',
-      schedule: [
-        'after 9pm on sunday',
+      "matchUpdateTypes": [
+        "major"
       ],
-      matchPackageNames: [
-        'release-it',
-        '@release-it/conventional-changelog',
-        'husky',
-        '@commitlint/cli',
-        '@commitlint/config-angular',
-        'commitizen',
-        'cz-conventional-changelog',
-      ],
+      "minimumReleaseAge": "7 days",
+      "automerge": false
     },
     {
-      groupName: 'Test tooling',
-      schedule: [
-        'after 9pm on sunday',
+      "matchPackageNames": [
+        "pnpm"
       ],
-      matchPackageNames: [
-        'tape',
-        'tap-spec',
+      "matchManagers": [
+        "npm",
+        "github-actions"
       ],
-    },
+      "groupName": "pnpm version",
+      "rangeStrategy": "replace",
+      "automerge": false
+    }
   ],
+  "schedule": [
+    "* 21-23 * * 0"
+  ],
+  "rebaseWhen": "behind-base-branch",
+  "internalChecksFilter": "strict",
+  "automerge": false,
+  "ignoreTests": false,
+  "configMigration": true
 }
